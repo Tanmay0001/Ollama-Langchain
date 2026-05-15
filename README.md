@@ -1,185 +1,111 @@
-LLM Engineering Playground (Ollama + LangChain)
-📌 Overview
+# LLM Engineering Playground
 
-This project is a hands-on Large Language Model (LLM) experimentation environment built using local  with Ollama, tool calling, multimodal inputs, and LangChain integration.
+> Local LLM experimentation environment built with Ollama and LangChain  covering tool calling, multimodal reasoning and agent style orchestration.
 
-It demonstrates how to build real-world AI applications using:
+---
 
+## Overview
 
+This project is a hands on LLM engineering sandbox that demonstrates how modern AI systems are architected using local model deployment, structured tool execution and orchestration frameworks. It is designed to mirror production-grade AI engineering practices in a self contained environment.
 
+---
 
-LLM Engineering Playground (Ollama + LangChain)
-🚀 Overview
+## System Architecture
 
-This project is a hands-on Large Language Model (LLM) experimentation environment built using local model deployment with Ollama, tool calling, multimodal inputs, LangChain integration and LLM orchestration using modern AI engineering practices.
+```
+          User Input
+              │
+              ▼
+   ┌─────────────────────┐
+   │  LangChain Layer    │
+   │  Prompt Management  │
+   │  Tool Routing       │
+   │  Chain/Agent Logic  │
+   └──────┬──────┬───────┘
+          │      │      │
+          ▼      ▼      ▼
+    Ollama    Tool     LLaVA
+    Models  Executor  Vision
+          │      │      │
+          └──────┴──────┘
+                 │
+          Structured Output
+```
 
-This project demonstrates how real world LLM systems are designed using:
+---
 
-🦙 Local LLM runtime via Ollama
-🔗 Orchestration using LangChain
-🧠 Tool-calling / function execution systems
-🖼️ Multimodal reasoning (image + text understanding)
-⚙️ Custom model behavior via Modelfile configuration
-🐍 Python-based LLM engineering workflows
+## Tech Stack
 
-This project is designed as a portfolio-grade LLM sandbox showcasing end-to-end AI system design patterns used in production AI platforms.
+| Layer | Technology |
+|---|---|
+| LLM Runtime | [Ollama](https://ollama.com) |
+| Orchestration | [LangChain](https://langchain.com) |
+| Language | Python 3.x |
+| Environment | Jupyter Notebooks |
+| Models | LLaMA 3.1, Qwen 2.5, Gemma 2, LLaVA |
 
-🏗️ System Architecture (Conceptual)
-                ┌────────────────────────────┐
-                │        User Input          │
-                └────────────┬───────────────┘
-                             │
-                             ▼
-                ┌────────────────────────────┐
-                │   LangChain Orchestration  │
-                │  - Prompt Management       │
-                │  - Tool Routing            │
-                │  - Chain/Agent Logic       │
-                └────────────┬───────────────┘
-                             │
-         ┌───────────────────┼───────────────────┐
-         ▼                   ▼                   ▼
-┌────────────────┐  ┌────────────────┐  ┌────────────────┐
-│  Ollama LLMs   │  │ Tool Executor  │  │ Multimodal AI  │
-│ (LLaMA, Qwen,  │  │ Python funcs   │  │ (LLaVA vision) │
-│  Gemma, etc.)  │  │ function calls │  │ image reasoning│
-└────────────────┘  └────────────────┘  └────────────────┘
-         │                   │                   │
-         └───────────────────┴───────────────────┘
-                             ▼
-                 ┌──────────────────────┐
-                 │   Structured Output   │
-                 │   / Final Response    │
-                 └──────────────────────┘
-⚙️ Tech Stack
-🦙 Ollama – Local LLM runtime
-🔗 LangChain – LLM orchestration framework
-🐍 Python – Core implementation language
-📓 Jupyter Notebooks – Experimentation environment
-🧠 Models:
-LLaMA 3.1
-Qwen 2.5
-Gemma 2
-LLaVA (Vision model)
+---
 
-📂 Project Structure
+## Project Structure
+
+```
 .
-├── app.ipynb                 # Base setup + initial experiments
-├── ollama_api.ipynb          # Ollama API (generate, chat, streaming)
-├── tool_calling.ipynb        # Function calling system design
-├── langchain_ollama.ipynb    # LangChain + Ollama integration
-├── Modelfile                 # Custom model configuration
-├── chigaco.jpg               # Multimodal image input test
-🚀 Core Features
-1. 🧠 Local LLM Inference (Ollama)
+├── app.ipynb                # Base setup and initial experiments
+├── ollama_api.ipynb         # Ollama generate, chat and streaming APIs
+├── tool_calling.ipynb       # Function calling system design
+├── langchain_ollama.ipynb   # LangChain + Ollama integration
+├── Modelfile                # Custom model configuration
+└── chicago.jpg              # Multimodal image input for vision tests
+```
 
-Implemented and tested multiple models locally:
+---
 
-LLaMA 3.1
-Qwen 2.5
-Gemma 2
-LLaVA (vision-capable model)
+## Features
 
-Features:
+### Local LLM Inference
+Deployed and tested multiple models locally via Ollama LLaMA 3.1, Qwen 2.5, Gemma 2 and LLaVA. Implemented both `generate()` and `chat()` APIs with low latency local inference.
 
-generate() and chat() APIs
-Streaming token output (ChatGPT-like UX)
-Low-latency local inference
-2. ⚡ Streaming Response System
-Token-by-token streaming response pipeline
-Simulates real-time conversational AI
-Improves perceived responsiveness of LLM applications
-3. 🧩 Tool Calling / Function Execution Engine
+### Streaming Response Pipeline
+Built token by token streaming output for real time conversational UX, simulating production chatbot responsiveness without API dependency.
 
-Designed a structured tool execution framework:
+### Tool Calling / Function Execution Engine
+Designed a schema driven tool execution framework where the LLM decides when to invoke a tool, Python executes the function and results are fed back into the model context mirroring agentic AI system design.
 
-Schema-based function definitions
-LLM decides when to call tools
-Python executes selected function
-Results returned back into LLM context
+### Custom Model Behavior via Modelfile
+Configured custom LLM personalities using Ollama's Modelfile — system prompt tuning, temperature control, response formatting and task specific behavior shaping.
 
-This mirrors production-grade agentic AI systems.
+### Multimodal AI (Vision + Language)
+Used LLaVA to process image inputs alongside text including caption generation and visual reasoning experiments, demonstrating an early stage multimodal pipeline.
 
-4. ⚙️ Custom Model Configuration (Modelfile)
+### LangChain Orchestration
+Integrated LangChain with Ollama for chaining workflows, message based chat pipelines3 and a scalable foundation for agent-based system design.
 
-Created custom LLM behavior using Modelfile:
+---
 
-System prompt tuning
-Temperature control
-Response formatting constraints
-Behavior shaping for task-specific outputs
-5. 🖼️ Multimodal AI (Vision + Language)
+## Key Concepts Demonstrated
 
-Using LLaVA model:
+- Local first LLM deployment
+- Prompt engineering and system design
+- Tool calling and function routing architecture
+- Multimodal AI pipeline (vision + language)
+- LLM orchestration patterns — chains, tools and memory
+- Agent style reasoning workflows
+- Custom model behavior configuration
 
-Image input processing
-Caption generation
-Visual reasoning experiments
+---
 
-Demonstrates early-stage multimodal AI pipeline design.
+## Planned Enhancements
 
-6. 🔗 LangChain Integration
+- [ ] RAG pipeline with PDF ingestion and vector database
+- [ ] FastAPI backend exposing LLM services
+- [ ] LangGraph style multi step agent workflows
+- [ ] React/Next.js web UI for chat interface
+- [ ] Multi model routing with intelligent model selection
 
-Integrated LangChain with Ollama:
+---
 
-LLM chaining workflows
-Message-based chat pipelines
-Foundation for agent-based systems
-Scalable orchestration layer design
-🧠 Key Engineering Concepts Demonstrated
+## Author
 
-This project demonstrates industry-relevant LLM engineering principles:
+**Tanmay** — AI / LLM Engineering Practitioner
 
-Local-first LLM deployment
-Prompt engineering & system design
-Tool calling / function routing architecture
-Multimodal AI pipelines
-Agent-style reasoning workflows
-LLM orchestration patterns (chains + tools + memory)
-Model behavior customization
-📊 Why This Project Matters
-
-This is not a demo notebook—it represents a mini LLM platform architecture:
-
-🧠 Model Layer → Ollama
-🧩 Orchestration Layer → LangChain
-⚙️ Execution Layer → Python Tools
-👁️ Multimodal Layer → LLaVA vision models
-
-It mirrors how modern AI systems are structured in production environments.
-
-🚀 Future Enhancements
-
-Planned upgrades to evolve this into a production-grade system:
-
-📄 RAG pipeline (PDF ingestion + vector database)
-⚡ FastAPI backend for LLM services
-🤖 LangGraph-style agent workflows
-🌐 Web-based chatbot UI (React/Next.js)
-🔀 Multi-model routing system (smart model selection)
-🧑‍💻 Author
-
-Tanmay
-AI / LLM Engineering Practitioner
-
-Focus Areas:
-
-Local LLM Systems
-Retrieval-Augmented Generation (RAG)
-Tool-Calling Architectures
-Agentic AI Systems
-📌 Summary
-
-This project demonstrates how modern AI applications are built using a modular LLM stack:
-
-Local models (Ollama) + orchestration (LangChain) + tools + multimodal reasoning
-
-
-
-Tanmay
-AI / LLM Engineering Practitioner
-Focus: Local LLMs, RAG systems, Tool Calling, and Agentic AI
-
-📌 Summary
-
-This project is a complete experimental LLM environment showcasing how modern AI systems are built using local models, tool calling, and orchestration frameworks.
+Focus: Local LLM systems · RAG · Tool Calling Architectures · Agentic AI
